@@ -2,18 +2,60 @@
 name = "web-atlas"
 version = "0.1.0"
 description = "An interactive SEO internal link visualizer for Screaming Frog exports."
+requires-python = ">=3.12"
+
 authors = [
-    {name = "Roy Peters", email = "reory35@hotmail.com"}
+    { name = "Roy Peters", email = "reory35@hotmail.com" }
 ]
+
 dependencies = [
     "pyvis>=0.3.2",
     "networkx>=3.0",
     "numpy>=2.5.4",
     "openpyxl>=3.1.0",
-    "pytest>=9.1.1",
     "scipy>=1.18.1",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+    "pytest-cov",
 ]
 
 [build-system]
 requires = ["setuptools", "wheel"]
 build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["webatlas", "webatlas.*"]
+
+[tool.pytest]
+minversion = "9.0"
+# Python import paths
+pythonpath = ["."]
+# Root directory for test discovery
+testpaths = ["tests"]
+# Default CLI options
+addopts = [
+    "-ra",
+    "-q",
+    "--import-mode=importlib",
+    "--cov=webatlas",
+]
+
+# Test discovery patterns
+python_files = [
+    "test_*.py",
+    "*_test.py",
+]
+
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+
+# Logging configuration
+log_cli = true
+log_cli_level = "INFO"
+
+log_cli_format = "%(asctime)s [%(levelname)8s] %(message)s (%(filename)s:%(lineno)s)"
+log_cli_date_format = "%Y-%m-%d %H:%M:%S"

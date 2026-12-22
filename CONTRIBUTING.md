@@ -60,12 +60,12 @@ To set up your local development environment to run and test the interactive SEO
 
 2. **Install Dependencies**:
    ```bash
-   pip install pyvis networkX openpyxl
+   uv sync
    ```
 
 3. **Run the Application**: Export your internal HTML reports and outlinks from Screaming Frog, then execute the CLI entry point:
    ```bash
-   python main.py --xlsx internal.xlsx All_Outlinks.xlsx atlas.html
+   uv run python main.py --xlsx internal.xlsx All_Outlinks.xlsx atlas.html
    ```
    *Open `atlas.html` in any modern web browser to explore your site's architecture.*
 
@@ -76,7 +76,7 @@ To set up your local development environment to run and test the interactive SEO
 The project includes a `pytest` suite to validate graph initialisation and data integrity. Run the following command before submitting a pull request to ensure the "mothball" logic and XPath mapping function correctly:
 
 ```bash
-pytest
+uv run pytest
 ```
 
 ---

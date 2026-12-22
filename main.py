@@ -40,6 +40,8 @@ def parse_args():
 
 
 def main():
+    """Generate an interactive site graph from Screaming Frog exports."""
+
     args = parse_args()
     internal_xlsx, outlinks_xlsx = args.xlsx
     output_file = args.output

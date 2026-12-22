@@ -1,5 +1,6 @@
 # 🕸️ WebAtlas: Interactive SEO Link Visualiser
 
+![Python Version](https://img.shields.io/badge/python-3.12-blue)
 ![Last Commit](https://img.shields.io/github/last-commit/reory/web-atlas?cacheSeconds=60)
 ![Repo Size](https://img.shields.io/github/repo-size/reory/web-atlas?cacheSeconds=60)
 ![License](https://img.shields.io/badge/License-MIT-green)
@@ -83,7 +84,7 @@ cd web-atlas
 ### Install dependencies:
 
 ```Bash
-pip install pyvis networkX openpyxl
+uv sync
 ```
 
 ---
@@ -97,7 +98,7 @@ pip install pyvis networkX openpyxl
 
 PowerShell
 ```bash
-python main.py --xlsx internal.xlsx All_Outlinks.xlsx atlas.html
+uv run python main.py --xlsx internal.xlsx All_Outlinks.xlsx atlas.html
 ```
 - Open atlas.html in any modern web browser to explore your site's architecture.
 
@@ -137,9 +138,7 @@ web-atlas/
 ├── README.md                 # Project documentation
 ├── CONTRIBUTING.md           # Contribution guidelines
 ├── LICENSE.md                # MIT license
-├── requirements.txt          # Python dependencies
-├── pyproject.toml            # Build + metadata config
-├── pytest.ini                # Config file for pytest
+└── pyproject.toml            # Python dependencies
 ```
 
 ---
@@ -170,7 +169,7 @@ web-atlas/
  
 - Run 
 ```bash
-pytest
+uv run pytest
 ```
 to ensure the "mothball" logic and XPath mapping are functioning correctly before deployment.
 
@@ -192,9 +191,6 @@ to ensure the "mothball" logic and XPath mapping are functioning correctly befor
 
 - [x] **Dark Mode Toggle:**  
   Provide a clean UI toggle to switch the graph canvas and toolbar background between Light and Dark themes.
-
-- [ ] **External Template Refactoring:**  
-  Extract inline JavaScript and HTML toolbar strings into dedicated template files to improve syntax highlighting, linting, and maintainability.
 
 - [ ] **Temporal Crawl Diffing ("Time-Travel"):**  
   Compare two crawls to visualise new, removed, and changed pages over time.

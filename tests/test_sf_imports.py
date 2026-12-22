@@ -2,6 +2,7 @@ from pathlib import Path
 
 import openpyxl
 import pytest
+
 from webatlas.sf_imports import ScreamingFrogImport
 
 
@@ -10,6 +11,8 @@ def create_excel_file(tmp_path: Path):
     """Helper fixture to construct temporary Excel workbooks for testing."""
 
     def _create_file(filename: str, rows: list[list]):
+        """Create and return a temporary Excel workbook."""
+
         file_path = tmp_path / filename
         wb = openpyxl.Workbook()
         ws = wb.active

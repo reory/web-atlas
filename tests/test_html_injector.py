@@ -2,6 +2,7 @@ from pathlib import Path
 
 import pytest  #noqa
 from pyvis.network import Network
+
 from webatlas.graph_builder.html_injector import inject_custom_html
 
 
@@ -11,8 +12,10 @@ def test_inject_custom_html_success(tmp_path, monkeypatch):
     writes output, and injects custom JS/HTML.
     """
     
-    # Mock Network.show to simulate PyVis file generation without opening a browser tab
+    
     def mock_show(self, path, notebook=False):
+        """Simulate PyVis file generation without opening a browser tab"""
+
         Path(path).write_text("<html><head></head><body>Original Content</body></html>", encoding="utf-8")
 
     monkeypatch.setattr(Network, "show", mock_show)

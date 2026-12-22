@@ -12,6 +12,8 @@ logger = logging.getLogger(__name__)
 
 
 class GraphBuilder:
+    """Build interactive site visualisations from crawl data."""
+
     def __init__(self, sf_importer: Any | None = None) -> None:
         if sf_importer:
             self.nodes = sf_importer.nodes
